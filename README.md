@@ -148,6 +148,23 @@ export SMTP_PWD="g1df65gdf51g1gf65dg1df5g16d5fg1d2615dgfg"
 export SMTP_RECV="email0@pm.me;email1@gmail.com"
 ```
 
+### 5.4) Custom command
+
+To use any other notification tool, set `NOTIFICATION_COMMAND` in your env file (`.env` or `.env.local`) or use the `--notification-command` script argument. The command is run by bash and receives the message on its standard input. For example, to use [ntfy](https://ntfy.sh):
+
+```
+export NOTIFICATION_SERVICE="command"
+export NOTIFICATION_COMMAND="curl -s --data-binary @- https://ntfy.sh/your-topic"
+```
+
+### 5.5) Console only
+
+To only print messages to the console, without sending them anywhere:
+
+```
+export NOTIFICATION_SERVICE="stdout"
+```
+
 ## 6) Download Statements (optional)
 
 You can download statements of filed taxes in HTML format by adding the following to your local env file (`.env` or `.env.local`) or using the relevant script arguments:
