@@ -249,9 +249,9 @@ UA=$(head -$LINE $UA_FILE | tail -1)
 
 echo "Checking session..."
 
-HOME=$(send_request "$URL_BASE")
+HOME_PAGE=$(send_request "$URL_BASE")
 
-if echo $HOME | grep -q "/eset/logout"; then
+if echo $HOME_PAGE | grep -q "/eset/logout"; then
   echo "Logged in"
 else
   echo "Logging in..."
