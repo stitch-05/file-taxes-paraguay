@@ -24,7 +24,8 @@ Startup:
   -p --username=PASSWORD                  marangatu login password
 
 Notification:
-  -ns --notification-service=SERVICE      Choose notification service: pushover, signal or email (default: none)
+  -ns --notification-service=SERVICE      Choose notification service: pushover, signal, email, command or stdout (default: none)
+  -nc --notification-command=COMMAND      Command to run for the "command" service. Receives the message on stdin.
   -pt --pushover-token=TOKEN              Your application's API token. Create it at https://pushover.net
   -pu --pushover-user=USER                Your user/group key. Viewable in the Pushover's dashboard.
   -su --signal-user=USER                  Phone number of the sender. Needs signal-cli.
@@ -78,6 +79,14 @@ while [[ $# -gt 0 ]]; do
       ;;
     --notification-service|-ns)
       NOTIFICATION_SERVICE="$2"
+      shift 2
+      ;;
+    --notification-command=*|-nc=*)
+      NOTIFICATION_COMMAND="${1#*=}"
+      shift
+      ;;
+    --notification-command|-nc)
+      NOTIFICATION_COMMAND="$2"
       shift 2
       ;;
     --pushover-token=*|-pt=*)

@@ -44,6 +44,15 @@ send_message() {
       #                                        <subject>       <msg>
       $WORKING_DIR/services/post_man.py "${MESSAGE_PREFIX} $1" "$2"
     ;;
+
+    command)
+      $WORKING_DIR/services/command.sh "$NOTIFICATION_COMMAND" "${MESSAGE_PREFIX}$1"$'\n'"$2"
+    ;;
+
+    stdout)
+      # Already printed above
+      return 0
+    ;;
   *)
     echo "No notification service configured"
     return 1
